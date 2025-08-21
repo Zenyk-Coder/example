@@ -1,0 +1,41 @@
+{
+  "name": "asset-checker-be-masterpage",
+  "version": "1.0.0",
+  "main": "index.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "rm -rf build && yarn install --modules-folder ./build/node_modules --silent --production && tsc -b && zip -r build.zip build/*",
+    "start:api": "ts-node ./src/local/local-api",
+    "test": "jest --passWithNoTests",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/**/*.ts --fix"
+  },
+  "dependencies": {
+    "@vendia/serverless-express": "^4.12.6",
+    "axios": "^1.7.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "knex": "^3.1.0",
+    "memcached-elasticache": "^1.1.1",
+    "pg": "^8.12.0",
+    "winston": "^3.13.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^9.8.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "jest": "^30.0.5",
+    "prettier": "^3.3.3",
+    "ts-jest": "^29.4.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4"
+  }
+}
